@@ -1,7 +1,8 @@
-import { getMe, login as apiLogin } from './api-client.js';
+import { getMe, login as apiLogin, logout as apiLogout } from './api-client.js';
 
 const els = {
   themeToggle: document.getElementById('themeToggle'),
+  activeSessionBox: document.getElementById('activeSessionBox'),
   loginForm: document.getElementById('loginForm'),
   lUsername: document.getElementById('lUsername'),
   lPassword: document.getElementById('lPassword'),
@@ -62,7 +63,22 @@ async function init() {
 
   const existingUser = await getMe();
   if (existingUser) {
-    redirectByRole(existingUser);
+    const targetUrl = existingUser.role === 'ADMIN' ? '/admin' : '/editor';
+    const roleLabel = existingUser.role === 'ADMIN' ? 'Admin' : 'Cộng tác';
+    els.activeSessionBox.innerHTML = `
+      <div>
+        Bạn đang đăng nhập <strong>${roleLabel}</strong> (<code>${existingUser.username}</code>).
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary-solid btn-sm" href="${targetUrl}">Vào ${targetUrl}</a>
+        <button id="logoutCurrentBtn" class="btn btn-ghost btn-sm" type="button">Đăng xuất</button>
+      </div>`;
+    els.activeSessionBox.classList.remove('hidden');
+    document.getElementById('logoutCurrentBtn')?.addEventListener('click', async () => {
+      await apiLogout();
+      els.activeSessionBox.classList.add('hidden');
+      els.lUsername.focus();
+    });
   }
 }
 
