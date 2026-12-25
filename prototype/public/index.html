@@ -3,17 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lịch Kế hoạch Công tác 2027 • UED (Công khai)</title>
+    <title>Lịch Công tác 2027 • UED</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
+  <body class="public-body">
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="/">
           <div class="brand-badge" aria-hidden="true">UED</div>
           <div>
-            <h1>Lịch Kế hoạch Công tác 2027</h1>
-            <p class="subtitle">Dành cho Giảng viên, Cán bộ, Tiến sĩ, Thạc sĩ theo dõi lịch trình · Không cần đăng nhập</p>
+            <h1>Lịch Công tác 2027</h1>
           </div>
         </a>
 
@@ -31,125 +30,61 @@
       </div>
     </header>
 
-    <main class="container">
-      <!-- 2 không gian xem lớn: Toàn trường vs Phòng / Ban / Khoa -->
-      <section class="scope-grid" aria-label="Chọn phạm vi lịch kế hoạch">
-        <button id="scopeSchoolBtn" class="scope-card active" type="button" aria-pressed="true">
-          <div class="scope-icon" aria-hidden="true">🏛️</div>
-          <div>
-            <div class="scope-title">Lịch chung Toàn trường</div>
-            <div class="scope-desc">Trọng tâm công tác cấp Trường &amp; tổng thể 53 tuần</div>
+    <main class="container public-container">
+      <!-- 1 thanh điều khiển gọn 2 hàng -->
+      <section class="pub-toolbar" aria-label="Bộ lọc lịch công tác">
+        <div class="pub-toolbar-row">
+          <div class="pub-seg" role="group" aria-label="Phạm vi lịch">
+            <button id="scopeSchoolBtn" class="pub-seg-btn active" type="button" aria-pressed="true">
+              Toàn trường
+            </button>
+            <button id="scopeUnitBtn" class="pub-seg-btn" type="button" aria-pressed="false">
+              Phòng / Ban / Khoa
+            </button>
           </div>
-          <span id="scopeSchoolCount" class="scope-count">0 việc</span>
-        </button>
 
-        <button id="scopeUnitBtn" class="scope-card" type="button" aria-pressed="false">
-          <div class="scope-icon" aria-hidden="true">🏢</div>
-          <div>
-            <div class="scope-title">Lịch riêng Phòng / Ban / Khoa</div>
-            <div class="scope-desc">Tìm kiếm và xem kế hoạch từng đơn vị chủ trì / phối hợp</div>
+          <select id="unitSelect" class="pub-select hidden" aria-label="Chọn Phòng / Ban / Khoa">
+            <option value="">Tất cả đơn vị</option>
+          </select>
+
+          <div class="tabs pub-tabs" role="tablist" aria-label="Chế độ xem">
+            <button class="tab active" data-view="week" role="tab" aria-selected="true" type="button">Tuần</button>
+            <button class="tab" data-view="month" role="tab" aria-selected="false" type="button">Tháng</button>
+            <button class="tab" data-view="quarter" role="tab" aria-selected="false" type="button">Quý</button>
+            <button class="tab" data-view="year" role="tab" aria-selected="false" type="button">Ngày lễ</button>
           </div>
-          <span id="scopeUnitCount" class="scope-count">0 đơn vị</span>
-        </button>
-      </section>
 
-      <!-- Thanh tìm & chọn nhanh Phòng / Ban / Khoa -->
-      <section id="unitPickerPanel" class="unit-picker-panel hidden" aria-label="Tìm chọn Phòng Ban Khoa">
-        <div class="unit-picker-head">
-          <strong>Chọn Phòng / Ban / Trung tâm / Khoa để xem lịch riêng:</strong>
-          <input id="unitSearchInput" type="search" placeholder="Tìm nhanh phòng, trung tâm, khoa..." aria-label="Tìm tên phòng ban khoa" />
+          <input id="searchInput" class="pub-search" type="search" placeholder="Tìm việc, đơn vị..." aria-label="Tìm kiếm công việc" />
+
+          <label class="pub-check">
+            <input id="activeWeeksOnly" type="checkbox" checked />
+            <span>Chỉ tuần có lịch</span>
+          </label>
         </div>
-        <div id="unitChipGrid" class="unit-chip-grid"></div>
+
+        <div id="monthJumpRow" class="pub-month-row" aria-label="Chọn nhanh tháng">
+          <div id="monthStrip" class="strip-list"></div>
+          <button id="clearFiltersBtn" class="btn-link hidden" type="button">Bỏ lọc</button>
+        </div>
       </section>
 
-      <!-- 4 thẻ thống kê -->
-      <section class="kpi-grid" aria-label="Thống kê lịch đang xem">
-        <article class="kpi-card">
-          <div class="kpi-label">Đầu việc đang xem</div>
-          <div class="kpi-value" id="kpiTotal">0</div>
-          <div class="kpi-meta" id="kpiWeeksMeta">53 tuần · 8 dịp nghỉ lễ</div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-label">Đang triển khai</div>
-          <div class="kpi-value text-info" id="kpiInProgress">0</div>
-          <div class="kpi-meta" id="kpiPlannedMeta">0 việc đã lên kế hoạch</div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-label">Hoàn thành</div>
-          <div class="kpi-value text-success" id="kpiCompleted">0</div>
-          <div class="kpi-meta" id="kpiDelayedMeta">0 việc chậm tiến độ</div>
-        </article>
-        <article class="kpi-card kpi-card-alert">
-          <div class="kpi-label">Cảnh báo lịch trình</div>
-          <div class="kpi-value text-danger" id="kpiConflicts">0</div>
-          <div class="kpi-meta" id="kpiHighConflictsMeta">0 việc trùng ngày lễ</div>
-        </article>
-      </section>
-
-      <!-- Banner cảnh báo thu gọn -->
-      <section id="alertBanner" class="alert-bar hidden" aria-label="Cảnh báo trùng lễ và chồng chéo">
-        <button id="alertToggleBtn" class="alert-bar-toggle" type="button" aria-expanded="false">
+      <!-- Thanh lưu ý trùng lễ / chồng chéo 1 dòng gọn -->
+      <section id="alertBanner" class="pub-alert hidden" aria-label="Lưu ý trùng lễ và chồng chéo">
+        <button id="alertToggleBtn" class="pub-alert-toggle" type="button" aria-expanded="false">
           <span id="alertSummaryText"></span>
-          <span id="alertChevron" class="alert-chevron">Xem chi tiết ▾</span>
+          <span id="alertChevron" class="alert-chevron">Xem</span>
         </button>
         <div id="conflictsList" class="conflicts-list hidden"></div>
       </section>
 
-      <!-- Điều khiển 4 góc nhìn thời gian + bộ lọc -->
-      <section class="control-card" aria-label="Chế độ xem thời gian và bộ lọc">
-        <div class="control-top">
-          <div class="tabs" role="tablist" aria-label="Góc nhìn thời gian">
-            <button class="tab active" data-view="week" role="tab" aria-selected="true" type="button">
-              Tuần (53 tuần)
-            </button>
-            <button class="tab" data-view="month" role="tab" aria-selected="false" type="button">
-              Tháng (12 tháng)
-            </button>
-            <button class="tab" data-view="quarter" role="tab" aria-selected="false" type="button">
-              Quý (Q1 – Q4)
-            </button>
-            <button class="tab" data-view="year" role="tab" aria-selected="false" type="button">
-              Năm &amp; Ngày lễ
-            </button>
-          </div>
-
-          <button id="clearFiltersBtn" class="btn-link hidden" type="button">
-            Xóa bộ lọc
-          </button>
-        </div>
-
-        <div id="quickJumpWrap" class="strip-wrap" aria-label="Nhảy nhanh theo Quý hoặc Tháng">
-          <span class="strip-label">Nhảy nhanh:</span>
-          <div id="quarterStrip" class="strip-list"></div>
-          <span class="strip-label" style="margin-left:6px;">Tháng:</span>
-          <div id="monthStrip" class="strip-list"></div>
-        </div>
-
-        <div class="filters-row">
-          <input id="searchInput" type="search" placeholder="Tìm nhanh nội dung công việc, đơn vị, tuần..." aria-label="Tìm kiếm công việc" />
-          <select id="statusFilter" aria-label="Lọc theo trạng thái">
-            <option value="">Tất cả trạng thái</option>
-            <option value="PLANNED">Đã lên kế hoạch</option>
-            <option value="IN_PROGRESS">Đang triển khai</option>
-            <option value="COMPLETED">Hoàn thành</option>
-            <option value="DELAYED">Chậm tiến độ</option>
-          </select>
-          <label class="toggle-pill">
-            <input id="activeWeeksOnly" type="checkbox" />
-            <span>Chỉ tuần có việc / lễ</span>
-          </label>
-        </div>
-      </section>
-
       <!-- Vùng hiển thị chính -->
-      <section id="viewWeek" class="panel table-wrap" aria-label="Bảng kế hoạch theo tuần"></section>
-      <section id="viewMonth" class="month-grid hidden" aria-label="Kế hoạch theo 12 tháng"></section>
-      <section id="viewQuarter" class="quarter-view-grid hidden" aria-label="Kế hoạch theo 4 quý"></section>
-      <section id="viewYear" class="year-view hidden" aria-label="Tổng quan năm và ngày nghỉ lễ 2027"></section>
+      <section id="viewWeek" class="panel table-wrap" aria-label="Lịch theo tuần"></section>
+      <section id="viewMonth" class="pub-month-grid hidden" aria-label="Lịch theo tháng"></section>
+      <section id="viewQuarter" class="quarter-view-grid hidden" aria-label="Lịch theo quý"></section>
+      <section id="viewYear" class="panel pub-holiday-panel hidden" aria-label="Ngày nghỉ lễ 2027"></section>
 
       <footer class="page-footer">
-        <span id="syntheticNotice"></span>
-        <span>· Chuẩn lịch gốc: <code>Ke_hoach_theo_tuan_2027.xlsx</code> (53 tuần, Thứ Hai – Chủ nhật)</span>
+        Lịch năm 2027 (53 tuần) · Bấm vào từng công việc để xem chi tiết.
       </footer>
     </main>
 
