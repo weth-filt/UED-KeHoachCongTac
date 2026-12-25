@@ -1,0 +1,13 @@
+{
+  "outputDirectory": "prototype/public",
+  "rewrites": [
+    {
+      "source": "/manage",
+      "destination": "/manage.html"
+    },
+    {
+      "source": "/manage/",
+      "destination": "/manage.html"
+    }
+  ]
+}

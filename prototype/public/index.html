@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch Kế hoạch Công tác 2027 • UED (Công khai)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <div class="brand-badge" aria-hidden="true">UED</div>
+          <div>
+            <h1>Lịch Kế hoạch Công tác 2027</h1>
+            <p class="subtitle">Xem công khai Toàn trường &amp; từng Phòng / Ban / Khoa · Không cần đăng nhập</p>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <button id="themeToggle" class="btn btn-topbar" type="button" aria-label="Đổi giao diện Sáng hoặc Tối">
+            🌙 Tối
+          </button>
+          <button id="exportCsvBtn" class="btn btn-topbar" type="button">
+            Xuất Excel
+          </button>
+          <a class="btn btn-portal" href="/manage">
+            Cổng Quản lý ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 2 không gian xem lớn: Toàn trường vs Phòng / Ban / Khoa -->
+      <section class="scope-grid" aria-label="Chọn phạm vi lịch kế hoạch">
+        <button id="scopeSchoolBtn" class="scope-card active" type="button" aria-pressed="true">
+          <div class="scope-icon" aria-hidden="true">🏛️</div>
+          <div>
+            <div class="scope-title">Lịch chung Toàn trường</div>
+            <div class="scope-desc">Trọng tâm công tác cấp Trường &amp; tổng thể 53 tuần</div>
+          </div>
+          <span id="scopeSchoolCount" class="scope-count">0 việc</span>
+        </button>
+
+        <button id="scopeUnitBtn" class="scope-card" type="button" aria-pressed="false">
+          <div class="scope-icon" aria-hidden="true">🏢</div>
+          <div>
+            <div class="scope-title">Lịch riêng Phòng / Ban / Khoa</div>
+            <div class="scope-desc">Tìm kiếm và xem kế hoạch từng đơn vị chủ trì / phối hợp</div>
+          </div>
+          <span id="scopeUnitCount" class="scope-count">0 đơn vị</span>
+        </button>
+      </section>
+
+      <!-- Thanh tìm & chọn nhanh Phòng / Ban / Khoa -->
+      <section id="unitPickerPanel" class="unit-picker-panel hidden" aria-label="Tìm chọn Phòng Ban Khoa">
+        <div class="unit-picker-head">
+          <strong>Chọn Phòng / Ban / Trung tâm / Khoa để xem lịch riêng:</strong>
+          <input id="unitSearchInput" type="search" placeholder="Tìm nhanh phòng, trung tâm, khoa..." aria-label="Tìm tên phòng ban khoa" />
+        </div>
+        <div id="unitChipGrid" class="unit-chip-grid"></div>
+      </section>
+
+      <!-- 4 thẻ thống kê -->
+      <section class="kpi-grid" aria-label="Thống kê lịch đang xem">
+        <article class="kpi-card">
+          <div class="kpi-label">Đầu việc đang xem</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-meta" id="kpiWeeksMeta">53 tuần · 8 dịp nghỉ lễ</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Đang triển khai</div>
+          <div class="kpi-value text-info" id="kpiInProgress">0</div>
+          <div class="kpi-meta" id="kpiPlannedMeta">0 việc đã lên kế hoạch</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Hoàn thành</div>
+          <div class="kpi-value text-success" id="kpiCompleted">0</div>
+          <div class="kpi-meta" id="kpiDelayedMeta">0 việc chậm tiến độ</div>
+        </article>
+        <article class="kpi-card kpi-card-alert">
+          <div class="kpi-label">Cảnh báo lịch trình</div>
+          <div class="kpi-value text-danger" id="kpiConflicts">0</div>
+          <div class="kpi-meta" id="kpiHighConflictsMeta">0 việc trùng ngày lễ</div>
+        </article>
+      </section>
+
+      <!-- Banner cảnh báo thu gọn -->
+      <section id="alertBanner" class="alert-bar hidden" aria-label="Cảnh báo trùng lễ và chồng chéo">
+        <button id="alertToggleBtn" class="alert-bar-toggle" type="button" aria-expanded="false">
+          <span id="alertSummaryText"></span>
+          <span id="alertChevron" class="alert-chevron">Xem chi tiết ▾</span>
+        </button>
+        <div id="conflictsList" class="conflicts-list hidden"></div>
+      </section>
+
+      <!-- Điều khiển 4 góc nhìn thời gian + bộ lọc -->
+      <section class="control-card" aria-label="Chế độ xem thời gian và bộ lọc">
+        <div class="control-top">
+          <div class="tabs" role="tablist" aria-label="Góc nhìn thời gian">
+            <button class="tab active" data-view="week" role="tab" aria-selected="true" type="button">
+              Tuần (53 tuần)
+            </button>
+            <button class="tab" data-view="month" role="tab" aria-selected="false" type="button">
+              Tháng (12 tháng)
+            </button>
+            <button class="tab" data-view="quarter" role="tab" aria-selected="false" type="button">
+              Quý (Q1 – Q4)
+            </button>
+            <button class="tab" data-view="year" role="tab" aria-selected="false" type="button">
+              Năm &amp; Ngày lễ
+            </button>
+          </div>
+
+          <button id="clearFiltersBtn" class="btn-link hidden" type="button">
+            Xóa bộ lọc
+          </button>
+        </div>
+
+        <div id="quickJumpWrap" class="strip-wrap" aria-label="Nhảy nhanh theo Quý hoặc Tháng">
+          <span class="strip-label">Nhảy nhanh:</span>
+          <div id="quarterStrip" class="strip-list"></div>
+          <span class="strip-label" style="margin-left:6px;">Tháng:</span>
+          <div id="monthStrip" class="strip-list"></div>
+        </div>
+
+        <div class="filters-row">
+          <input id="searchInput" type="search" placeholder="Tìm nhanh nội dung công việc, đơn vị, tuần..." aria-label="Tìm kiếm công việc" />
+          <select id="statusFilter" aria-label="Lọc theo trạng thái">
+            <option value="">Tất cả trạng thái</option>
+            <option value="PLANNED">Đã lên kế hoạch</option>
+            <option value="IN_PROGRESS">Đang triển khai</option>
+            <option value="COMPLETED">Hoàn thành</option>
+            <option value="DELAYED">Chậm tiến độ</option>
+          </select>
+          <label class="toggle-pill">
+            <input id="activeWeeksOnly" type="checkbox" />
+            <span>Chỉ tuần có việc / lễ</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Vùng hiển thị chính -->
+      <section id="viewWeek" class="panel table-wrap" aria-label="Bảng kế hoạch theo tuần"></section>
+      <section id="viewMonth" class="month-grid hidden" aria-label="Kế hoạch theo 12 tháng"></section>
+      <section id="viewQuarter" class="quarter-view-grid hidden" aria-label="Kế hoạch theo 4 quý"></section>
+      <section id="viewYear" class="year-view hidden" aria-label="Tổng quan năm và ngày nghỉ lễ 2027"></section>
+
+      <footer class="page-footer">
+        <span id="syntheticNotice"></span>
+        <span>· Chuẩn lịch gốc: <code>Ke_hoach_theo_tuan_2027.xlsx</code> (53 tuần, Thứ Hai – Chủ nhật)</span>
+      </footer>
+    </main>
+
+    <!-- Modal Xem chi tiết (chỉ đọc) -->
+    <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-backdrop" data-close="detail"></div>
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <div>
+            <div id="detailBadges" class="badge-row" style="margin-bottom:6px;"></div>
+            <h3 id="detailTitle">Chi tiết công việc</h3>
+          </div>
+          <button class="btn-icon" type="button" data-close="detail" aria-label="Đóng">✕</button>
+        </div>
+        <div id="detailBody" class="detail-body"></div>
+        <div class="modal-footer">
+          <div class="spacer"></div>
+          <button class="btn btn-primary-solid" type="button" data-close="detail">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/public-view.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "ued-ke-hoach-cong-tac",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "He thong Lap & Theo doi Ke hoach Cong tac Online UED 2027 (2 trang doc lap + phan cap tai khoan)",
+  "scripts": {
+    "start": "node prototype/server.mjs",
+    "test": "node --test prototype/tests/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

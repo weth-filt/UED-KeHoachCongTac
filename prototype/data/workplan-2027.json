@@ -1,0 +1,803 @@
+{
+  "meta": {
+    "year": 2027,
+    "title": "LỊCH KẾ HOẠCH CÔNG TÁC THEO TUẦN NĂM 2027",
+    "subtitle": "Thời gian: 01/01/2027 – 31/12/2027 | Tuần tính từ thứ Hai đến Chủ nhật; các tuần đầu/cuối năm có thể giao với năm liền kề.",
+    "notes": [
+      "1. Lịch tuần được trình bày từ thứ Hai đến Chủ nhật; các tuần đầu và cuối năm có thể chứa ngày của năm 2026 hoặc 2028.",
+      "2. Các khoảng nghỉ Tết và Quốc khánh nêu trên theo lịch áp dụng đối với cán bộ, công chức, viên chức và đơn vị sự nghiệp công lập; phù hợp làm lịch nền để UED dự kiến kế hoạch.",
+      "3. Các ngày 27/7 và 24/11 là ngày nghỉ lễ mới được bổ sung, cần tính đến khi bố trí hội nghị, hoạt động đào tạo và công tác toàn trường.",
+      "4. Khi ban hành lịch công tác chính thức của Trường, cần đối chiếu văn bản hướng dẫn/điều chỉnh của cơ quan có thẩm quyền và lịch năm học, lịch tuyển sinh, thi kết thúc học phần."
+    ],
+    "syntheticNotice": "8 đầu việc mẫu được tạo để minh họa lịch tổng thể và cảnh báo chồng chéo/ngày nghỉ lễ."
+  },
+  "units": [
+    {
+      "id": "bgh",
+      "code": "BGH",
+      "name": "Ban Giám hiệu / Văn phòng Trường",
+      "type": "OFFICE"
+    },
+    {
+      "id": "pdt",
+      "code": "P.ĐT",
+      "name": "Phòng Đào tạo",
+      "type": "DEPARTMENT"
+    },
+    {
+      "id": "pkhcn",
+      "code": "P.KHCN",
+      "name": "Phòng KHCN & Hợp tác Quốc tế",
+      "type": "DEPARTMENT"
+    },
+    {
+      "id": "ptchc",
+      "code": "P.TCHC",
+      "name": "Phòng Tổ chức – Hành chính",
+      "type": "DEPARTMENT"
+    },
+    {
+      "id": "pkt",
+      "code": "P.KT&ĐBCL",
+      "name": "Phòng Khảo thí & ĐBCLGD",
+      "type": "DEPARTMENT"
+    },
+    {
+      "id": "pctsv",
+      "code": "P.CTSV",
+      "name": "Phòng Công tác Sinh viên",
+      "type": "DEPARTMENT"
+    },
+    {
+      "id": "pkhtc",
+      "code": "P.KHTC",
+      "name": "Phòng Kế hoạch – Tài chính",
+      "type": "DEPARTMENT"
+    },
+    {
+      "id": "pcsvc",
+      "code": "P.CSVC",
+      "name": "Phòng Cơ sở Vật chất",
+      "type": "DEPARTMENT"
+    },
+    {
+      "id": "ttcntt",
+      "code": "TT.CNTT",
+      "name": "Trung tâm CNTT & Học liệu",
+      "type": "CENTER"
+    },
+    {
+      "id": "khoa-toan",
+      "code": "K.TOAN-TIN",
+      "name": "Khoa Toán – Tin (đại diện Khoa)",
+      "type": "FACULTY"
+    }
+  ],
+  "holidays": [
+    {
+      "id": "h-tet-duong",
+      "name": "Tết Dương lịch",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "displayDate": "01/01/2027",
+      "dayOfWeek": "Thứ Sáu",
+      "isNew2027": false,
+      "note": "Ngày nghỉ lễ chính thức; cuối tuần liền kề 02–03/01."
+    },
+    {
+      "id": "h-tet-am",
+      "name": "Tết Nguyên đán",
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-10",
+      "displayDate": "04–10/02/2027",
+      "dayOfWeek": "Thứ Năm – Thứ Tư",
+      "isNew2027": false,
+      "note": "Lịch nghỉ 07 ngày đối với cán bộ, công chức, viên chức và người lao động trong cơ quan nhà nước, đơn vị sự nghiệp công lập; gồm 05 ngày nghỉ Tết và 02 ngày nghỉ bù."
+    },
+    {
+      "id": "h-gio-to",
+      "name": "Giỗ Tổ Hùng Vương",
+      "startDate": "2027-04-16",
+      "endDate": "2027-04-16",
+      "displayDate": "16/04/2027",
+      "dayOfWeek": "Thứ Sáu",
+      "isNew2027": false,
+      "note": "Mùng 10 tháng 3 âm lịch; liền cuối tuần 17–18/04."
+    },
+    {
+      "id": "h-30-4",
+      "name": "Ngày Giải phóng miền Nam",
+      "startDate": "2027-04-30",
+      "endDate": "2027-04-30",
+      "displayDate": "30/04/2027",
+      "dayOfWeek": "Thứ Sáu",
+      "isNew2027": false,
+      "note": "Ngày nghỉ lễ theo quy định."
+    },
+    {
+      "id": "h-1-5",
+      "name": "Ngày Quốc tế Lao động (nghỉ bù 03/05)",
+      "startDate": "2027-05-01",
+      "endDate": "2027-05-03",
+      "displayDate": "01/05/2027 (nghỉ bù 03/05)",
+      "dayOfWeek": "Thứ Bảy – Thứ Hai",
+      "isNew2027": false,
+      "note": "Trùng ngày nghỉ hằng tuần; nghỉ bù thứ Hai 03/05 theo lịch nghỉ thứ Bảy, Chủ nhật."
+    },
+    {
+      "id": "h-27-7",
+      "name": "Ngày Thương binh - Liệt sĩ",
+      "startDate": "2027-07-27",
+      "endDate": "2027-07-27",
+      "displayDate": "27/07/2027",
+      "dayOfWeek": "Thứ Ba",
+      "isNew2027": true,
+      "note": "Ngày nghỉ lễ hưởng nguyên lương theo quy định mới áp dụng từ năm 2027."
+    },
+    {
+      "id": "h-quoc-khanh",
+      "name": "Quốc khánh",
+      "startDate": "2027-09-02",
+      "endDate": "2027-09-03",
+      "displayDate": "02–03/09/2027",
+      "dayOfWeek": "Thứ Năm – Thứ Sáu",
+      "isNew2027": false,
+      "note": "Lịch nghỉ của khối cơ quan nhà nước, đơn vị sự nghiệp công lập; liền cuối tuần 04–05/09."
+    },
+    {
+      "id": "h-24-11",
+      "name": "Ngày Văn hóa Việt Nam",
+      "startDate": "2027-11-24",
+      "endDate": "2027-11-24",
+      "displayDate": "24/11/2027",
+      "dayOfWeek": "Thứ Tư",
+      "isNew2027": true,
+      "note": "Ngày nghỉ lễ hưởng nguyên lương theo quy định mới."
+    }
+  ],
+  "weeks": [
+    {
+      "stt": 1,
+      "weekNumber": 1,
+      "label": "Tuần 01",
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-03",
+      "displayRange": "28/12/2026 – 03/01/2027",
+      "holidayNote": "Tết Dương lịch: nghỉ lễ 01/01 (Thứ Sáu); cuối tuần 02–03/01."
+    },
+    {
+      "stt": 2,
+      "weekNumber": 2,
+      "label": "Tuần 02",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-10",
+      "displayRange": "04/01/2027 – 10/01/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 3,
+      "weekNumber": 3,
+      "label": "Tuần 03",
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-17",
+      "displayRange": "11/01/2027 – 17/01/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 4,
+      "weekNumber": 4,
+      "label": "Tuần 04",
+      "startDate": "2027-01-18",
+      "endDate": "2027-01-24",
+      "displayRange": "18/01/2027 – 24/01/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 5,
+      "weekNumber": 5,
+      "label": "Tuần 05",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "displayRange": "25/01/2027 – 31/01/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 6,
+      "weekNumber": 6,
+      "label": "Tuần 06",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-07",
+      "displayRange": "01/02/2027 – 07/02/2027",
+      "holidayNote": "Tết Nguyên đán: nghỉ 04–10/02 (07 ngày liên tục; gồm 05 ngày nghỉ Tết và 02 ngày nghỉ bù theo lịch khối cơ quan nhà nước, đơn vị sự nghiệp công lập)."
+    },
+    {
+      "stt": 7,
+      "weekNumber": 7,
+      "label": "Tuần 07",
+      "startDate": "2027-02-08",
+      "endDate": "2027-02-14",
+      "displayRange": "08/02/2027 – 14/02/2027",
+      "holidayNote": "Tết Nguyên đán: nghỉ 04–10/02 (07 ngày liên tục; gồm 05 ngày nghỉ Tết và 02 ngày nghỉ bù theo lịch khối cơ quan nhà nước, đơn vị sự nghiệp công lập)."
+    },
+    {
+      "stt": 8,
+      "weekNumber": 8,
+      "label": "Tuần 08",
+      "startDate": "2027-02-15",
+      "endDate": "2027-02-21",
+      "displayRange": "15/02/2027 – 21/02/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 9,
+      "weekNumber": 9,
+      "label": "Tuần 09",
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-28",
+      "displayRange": "22/02/2027 – 28/02/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 10,
+      "weekNumber": 10,
+      "label": "Tuần 10",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-07",
+      "displayRange": "01/03/2027 – 07/03/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 11,
+      "weekNumber": 11,
+      "label": "Tuần 11",
+      "startDate": "2027-03-08",
+      "endDate": "2027-03-14",
+      "displayRange": "08/03/2027 – 14/03/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 12,
+      "weekNumber": 12,
+      "label": "Tuần 12",
+      "startDate": "2027-03-15",
+      "endDate": "2027-03-21",
+      "displayRange": "15/03/2027 – 21/03/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 13,
+      "weekNumber": 13,
+      "label": "Tuần 13",
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-28",
+      "displayRange": "22/03/2027 – 28/03/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 14,
+      "weekNumber": 14,
+      "label": "Tuần 14",
+      "startDate": "2027-03-29",
+      "endDate": "2027-04-04",
+      "displayRange": "29/03/2027 – 04/04/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 15,
+      "weekNumber": 15,
+      "label": "Tuần 15",
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-11",
+      "displayRange": "05/04/2027 – 11/04/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 16,
+      "weekNumber": 16,
+      "label": "Tuần 16",
+      "startDate": "2027-04-12",
+      "endDate": "2027-04-18",
+      "displayRange": "12/04/2027 – 18/04/2027",
+      "holidayNote": "Giỗ Tổ Hùng Vương (10/3 âm lịch): 16/04 (Thứ Sáu); cuối tuần 17–18/04."
+    },
+    {
+      "stt": 17,
+      "weekNumber": 17,
+      "label": "Tuần 17",
+      "startDate": "2027-04-19",
+      "endDate": "2027-04-25",
+      "displayRange": "19/04/2027 – 25/04/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 18,
+      "weekNumber": 18,
+      "label": "Tuần 18",
+      "startDate": "2027-04-26",
+      "endDate": "2027-05-02",
+      "displayRange": "26/04/2027 – 02/05/2027",
+      "holidayNote": "30/4 và 01/5; nghỉ liền 30/04–03/05 đối với lịch nghỉ thứ Bảy, Chủ nhật (03/05 nghỉ bù do 01/5 trùng thứ Bảy)."
+    },
+    {
+      "stt": 19,
+      "weekNumber": 19,
+      "label": "Tuần 19",
+      "startDate": "2027-05-03",
+      "endDate": "2027-05-09",
+      "displayRange": "03/05/2027 – 09/05/2027",
+      "holidayNote": "30/4 và 01/5; nghỉ liền 30/04–03/05 đối với lịch nghỉ thứ Bảy, Chủ nhật (03/05 nghỉ bù do 01/5 trùng thứ Bảy)."
+    },
+    {
+      "stt": 20,
+      "weekNumber": 20,
+      "label": "Tuần 20",
+      "startDate": "2027-05-10",
+      "endDate": "2027-05-16",
+      "displayRange": "10/05/2027 – 16/05/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 21,
+      "weekNumber": 21,
+      "label": "Tuần 21",
+      "startDate": "2027-05-17",
+      "endDate": "2027-05-23",
+      "displayRange": "17/05/2027 – 23/05/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 22,
+      "weekNumber": 22,
+      "label": "Tuần 22",
+      "startDate": "2027-05-24",
+      "endDate": "2027-05-30",
+      "displayRange": "24/05/2027 – 30/05/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 23,
+      "weekNumber": 23,
+      "label": "Tuần 23",
+      "startDate": "2027-05-31",
+      "endDate": "2027-06-06",
+      "displayRange": "31/05/2027 – 06/06/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 24,
+      "weekNumber": 24,
+      "label": "Tuần 24",
+      "startDate": "2027-06-07",
+      "endDate": "2027-06-13",
+      "displayRange": "07/06/2027 – 13/06/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 25,
+      "weekNumber": 25,
+      "label": "Tuần 25",
+      "startDate": "2027-06-14",
+      "endDate": "2027-06-20",
+      "displayRange": "14/06/2027 – 20/06/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 26,
+      "weekNumber": 26,
+      "label": "Tuần 26",
+      "startDate": "2027-06-21",
+      "endDate": "2027-06-27",
+      "displayRange": "21/06/2027 – 27/06/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 27,
+      "weekNumber": 27,
+      "label": "Tuần 27",
+      "startDate": "2027-06-28",
+      "endDate": "2027-07-04",
+      "displayRange": "28/06/2027 – 04/07/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 28,
+      "weekNumber": 28,
+      "label": "Tuần 28",
+      "startDate": "2027-07-05",
+      "endDate": "2027-07-11",
+      "displayRange": "05/07/2027 – 11/07/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 29,
+      "weekNumber": 29,
+      "label": "Tuần 29",
+      "startDate": "2027-07-12",
+      "endDate": "2027-07-18",
+      "displayRange": "12/07/2027 – 18/07/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 30,
+      "weekNumber": 30,
+      "label": "Tuần 30",
+      "startDate": "2027-07-19",
+      "endDate": "2027-07-25",
+      "displayRange": "19/07/2027 – 25/07/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 31,
+      "weekNumber": 31,
+      "label": "Tuần 31",
+      "startDate": "2027-07-26",
+      "endDate": "2027-08-01",
+      "displayRange": "26/07/2027 – 01/08/2027",
+      "holidayNote": "Ngày Thương binh - Liệt sĩ 27/7: ngày nghỉ lễ hưởng nguyên lương theo quy định mới áp dụng từ năm 2027."
+    },
+    {
+      "stt": 32,
+      "weekNumber": 32,
+      "label": "Tuần 32",
+      "startDate": "2027-08-02",
+      "endDate": "2027-08-08",
+      "displayRange": "02/08/2027 – 08/08/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 33,
+      "weekNumber": 33,
+      "label": "Tuần 33",
+      "startDate": "2027-08-09",
+      "endDate": "2027-08-15",
+      "displayRange": "09/08/2027 – 15/08/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 34,
+      "weekNumber": 34,
+      "label": "Tuần 34",
+      "startDate": "2027-08-16",
+      "endDate": "2027-08-22",
+      "displayRange": "16/08/2027 – 22/08/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 35,
+      "weekNumber": 35,
+      "label": "Tuần 35",
+      "startDate": "2027-08-23",
+      "endDate": "2027-08-29",
+      "displayRange": "23/08/2027 – 29/08/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 36,
+      "weekNumber": 36,
+      "label": "Tuần 36",
+      "startDate": "2027-08-30",
+      "endDate": "2027-09-05",
+      "displayRange": "30/08/2027 – 05/09/2027",
+      "holidayNote": "Quốc khánh: nghỉ 02–03/09; liền cuối tuần 04–05/09 (lịch khối cơ quan nhà nước, đơn vị sự nghiệp công lập)."
+    },
+    {
+      "stt": 37,
+      "weekNumber": 37,
+      "label": "Tuần 37",
+      "startDate": "2027-09-06",
+      "endDate": "2027-09-12",
+      "displayRange": "06/09/2027 – 12/09/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 38,
+      "weekNumber": 38,
+      "label": "Tuần 38",
+      "startDate": "2027-09-13",
+      "endDate": "2027-09-19",
+      "displayRange": "13/09/2027 – 19/09/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 39,
+      "weekNumber": 39,
+      "label": "Tuần 39",
+      "startDate": "2027-09-20",
+      "endDate": "2027-09-26",
+      "displayRange": "20/09/2027 – 26/09/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 40,
+      "weekNumber": 40,
+      "label": "Tuần 40",
+      "startDate": "2027-09-27",
+      "endDate": "2027-10-03",
+      "displayRange": "27/09/2027 – 03/10/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 41,
+      "weekNumber": 41,
+      "label": "Tuần 41",
+      "startDate": "2027-10-04",
+      "endDate": "2027-10-10",
+      "displayRange": "04/10/2027 – 10/10/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 42,
+      "weekNumber": 42,
+      "label": "Tuần 42",
+      "startDate": "2027-10-11",
+      "endDate": "2027-10-17",
+      "displayRange": "11/10/2027 – 17/10/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 43,
+      "weekNumber": 43,
+      "label": "Tuần 43",
+      "startDate": "2027-10-18",
+      "endDate": "2027-10-24",
+      "displayRange": "18/10/2027 – 24/10/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 44,
+      "weekNumber": 44,
+      "label": "Tuần 44",
+      "startDate": "2027-10-25",
+      "endDate": "2027-10-31",
+      "displayRange": "25/10/2027 – 31/10/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 45,
+      "weekNumber": 45,
+      "label": "Tuần 45",
+      "startDate": "2027-11-01",
+      "endDate": "2027-11-07",
+      "displayRange": "01/11/2027 – 07/11/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 46,
+      "weekNumber": 46,
+      "label": "Tuần 46",
+      "startDate": "2027-11-08",
+      "endDate": "2027-11-14",
+      "displayRange": "08/11/2027 – 14/11/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 47,
+      "weekNumber": 47,
+      "label": "Tuần 47",
+      "startDate": "2027-11-15",
+      "endDate": "2027-11-21",
+      "displayRange": "15/11/2027 – 21/11/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 48,
+      "weekNumber": 48,
+      "label": "Tuần 48",
+      "startDate": "2027-11-22",
+      "endDate": "2027-11-28",
+      "displayRange": "22/11/2027 – 28/11/2027",
+      "holidayNote": "Ngày Văn hóa Việt Nam 24/11: ngày nghỉ lễ hưởng nguyên lương theo quy định mới."
+    },
+    {
+      "stt": 49,
+      "weekNumber": 49,
+      "label": "Tuần 49",
+      "startDate": "2027-11-29",
+      "endDate": "2027-12-05",
+      "displayRange": "29/11/2027 – 05/12/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 50,
+      "weekNumber": 50,
+      "label": "Tuần 50",
+      "startDate": "2027-12-06",
+      "endDate": "2027-12-12",
+      "displayRange": "06/12/2027 – 12/12/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 51,
+      "weekNumber": 51,
+      "label": "Tuần 51",
+      "startDate": "2027-12-13",
+      "endDate": "2027-12-19",
+      "displayRange": "13/12/2027 – 19/12/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 52,
+      "weekNumber": 52,
+      "label": "Tuần 52",
+      "startDate": "2027-12-20",
+      "endDate": "2027-12-26",
+      "displayRange": "20/12/2027 – 26/12/2027",
+      "holidayNote": ""
+    },
+    {
+      "stt": 53,
+      "weekNumber": 53,
+      "label": "Tuần 53",
+      "startDate": "2027-12-27",
+      "endDate": "2028-01-02",
+      "displayRange": "27/12/2027 – 02/01/2028",
+      "holidayNote": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "wi-001",
+      "year": 2027,
+      "weekNumber": 2,
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-08",
+      "title": "Hội nghị triển khai kế hoạch công tác năm 2027",
+      "description": "Quán triệt trọng tâm năm học, phân công nhiệm vụ các phòng/trung tâm/khoa.",
+      "scope": "SCHOOL",
+      "leadUnitId": "bgh",
+      "coordinatingUnitIds": [
+        "pdt",
+        "ptchc"
+      ],
+      "priority": "HIGH",
+      "status": "PLANNED",
+      "notes": "Chuẩn bị báo cáo tổng hợp trước 04/01.",
+      "result": "",
+      "createdBy": "Ban Giám hiệu / Văn phòng Trường",
+      "updatedAt": "2026-12-25T10:00:00+07:00"
+    },
+    {
+      "id": "wi-002",
+      "year": 2027,
+      "weekNumber": 3,
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-15",
+      "title": "Rà soát lịch thi kết thúc học phần HK I",
+      "description": "Phối hợp chốt phòng thi, danh sách cán bộ coi thi và lịch nhập điểm.",
+      "scope": "SCHOOL",
+      "leadUnitId": "pdt",
+      "coordinatingUnitIds": [
+        "pkt",
+        "ttcntt"
+      ],
+      "priority": "MEDIUM",
+      "status": "IN_PROGRESS",
+      "notes": "Đã hoàn tất 60% danh sách học phần.",
+      "result": "",
+      "createdBy": "Phòng Đào tạo",
+      "updatedAt": "2026-12-25T10:05:00+07:00"
+    },
+    {
+      "id": "wi-003",
+      "year": 2027,
+      "weekNumber": 8,
+      "startDate": "2027-02-15",
+      "endDate": "2027-02-17",
+      "title": "Họp mặt đầu xuân & ổn định nề nếp sau Tết",
+      "description": "Triển khai công tác sau kỳ nghỉ Tết Nguyên đán 04–10/02.",
+      "scope": "UNIT",
+      "leadUnitId": "ptchc",
+      "coordinatingUnitIds": [
+        "bgh"
+      ],
+      "priority": "MEDIUM",
+      "status": "PLANNED",
+      "notes": "Tổ chức tại Hội trường A.",
+      "result": "",
+      "createdBy": "Phòng Tổ chức – Hành chính",
+      "updatedAt": "2026-12-25T10:10:00+07:00"
+    },
+    {
+      "id": "wi-004",
+      "year": 2027,
+      "weekNumber": 15,
+      "startDate": "2027-04-06",
+      "endDate": "2027-04-09",
+      "title": "Hội thảo khoa học thường niên cấp Trường",
+      "description": "Báo cáo kết quả đề tài NCKH và định hướng hợp tác quốc tế năm 2027.",
+      "scope": "SCHOOL",
+      "leadUnitId": "pkhcn",
+      "coordinatingUnitIds": [
+        "pdt",
+        "khoa-toan"
+      ],
+      "priority": "HIGH",
+      "status": "PLANNED",
+      "notes": "Mời chuyên gia ngoài trường.",
+      "result": "",
+      "createdBy": "Phòng KHCN & Hợp tác Quốc tế",
+      "updatedAt": "2026-12-25T10:15:00+07:00"
+    },
+    {
+      "id": "wi-005",
+      "year": 2027,
+      "weekNumber": 15,
+      "startDate": "2027-04-07",
+      "endDate": "2027-04-10",
+      "title": "Ngày hội Tư vấn tuyển sinh năm 2027",
+      "description": "Đón học sinh THPT tham quan, tư vấn ngành đào tạo và chính sách học bổng.",
+      "scope": "SCHOOL",
+      "leadUnitId": "pdt",
+      "coordinatingUnitIds": [
+        "pctsv",
+        "ttcntt"
+      ],
+      "priority": "HIGH",
+      "status": "PLANNED",
+      "notes": "Mẫu minh họa cảnh báo trùng ngày cấp Trường & trùng đơn vị P.ĐT.",
+      "result": "",
+      "createdBy": "Phòng Đào tạo",
+      "updatedAt": "2026-12-25T10:20:00+07:00"
+    },
+    {
+      "id": "wi-006",
+      "year": 2027,
+      "weekNumber": 22,
+      "startDate": "2027-05-25",
+      "endDate": "2027-05-28",
+      "title": "Rà soát kế hoạch mua sắm & bảo trì dịp hè",
+      "description": "Tổng hợp đề xuất nâng cấp phòng học, thiết bị thí nghiệm trước năm học mới.",
+      "scope": "UNIT",
+      "leadUnitId": "pkhtc",
+      "coordinatingUnitIds": [
+        "pcsvc"
+      ],
+      "priority": "MEDIUM",
+      "status": "COMPLETED",
+      "notes": "Đã gửi dự toán đợt 1.",
+      "result": "Hoàn thành danh mục ưu tiên.",
+      "createdBy": "Phòng Kế hoạch – Tài chính",
+      "updatedAt": "2026-12-25T10:25:00+07:00"
+    },
+    {
+      "id": "wi-007",
+      "year": 2027,
+      "weekNumber": 31,
+      "startDate": "2027-07-26",
+      "endDate": "2027-07-28",
+      "title": "Tập huấn kiểm định chất lượng CTĐT",
+      "description": "Hội thảo tập huấn viết báo cáo tự đánh giá cho các Khoa.",
+      "scope": "SCHOOL",
+      "leadUnitId": "pkt",
+      "coordinatingUnitIds": [
+        "pdt"
+      ],
+      "priority": "HIGH",
+      "status": "PLANNED",
+      "notes": "Mẫu minh họa cảnh báo trùng ngày nghỉ mới 27/7.",
+      "result": "",
+      "createdBy": "Phòng Khảo thí & ĐBCLGD",
+      "updatedAt": "2026-12-25T10:30:00+07:00"
+    },
+    {
+      "id": "wi-008",
+      "year": 2027,
+      "weekNumber": 48,
+      "startDate": "2027-11-23",
+      "endDate": "2027-11-25",
+      "title": "Tuần lễ hoạt động văn hóa – học thuật sinh viên",
+      "description": "Chuỗi tọa đàm, giao lưu CLB và triển lãm học thuật cấp trường.",
+      "scope": "UNIT",
+      "leadUnitId": "pctsv",
+      "coordinatingUnitIds": [
+        "khoa-toan"
+      ],
+      "priority": "MEDIUM",
+      "status": "PLANNED",
+      "notes": "Mẫu minh họa cảnh báo trùng ngày nghỉ mới 24/11.",
+      "result": "",
+      "createdBy": "Phòng Công tác Sinh viên",
+      "updatedAt": "2026-12-25T10:35:00+07:00"
+    }
+  ]
+}
