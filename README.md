@@ -6,10 +6,10 @@ Hệ thống gọn nhẹ, dễ nhìn dành cho **Trường Đại học Sư ph�
 
 ## 1. Đường dẫn trực tuyến & Kho mã nguồn
 
-- **Trang xem công khai (tổng quan):** https://ued-kehoachcongtac.vercel.app/
-- **Trang đăng nhập:** https://ued-kehoachcongtac.vercel.app/login
-- **Trang Quản trị (Admin):** https://ued-kehoachcongtac.vercel.app/admin
-- **Trang Cộng tác viên (Editor):** https://ued-kehoachcongtac.vercel.app/editor
+- **Trang xem công khai (tổng quan):** https://ttkh-ued-vn.vercel.app/
+- **Trang đăng nhập:** https://ttkh-ued-vn.vercel.app/login
+- **Trang Quản trị (Admin):** https://ttkh-ued-vn.vercel.app/admin
+- **Trang Cộng tác viên (Editor):** https://ttkh-ued-vn.vercel.app/editor
 - **GitHub Repository:** https://github.com/weth-filt/UED-KeHoachCongTac
 
 > **Lưu ý:** Trang `/login` không hiển thị sẵn tài khoản mẫu như giao diện web thực tế. Đường dẫn cũ `/manage` tự động trỏ về `/login`.
@@ -30,7 +30,7 @@ Hệ thống gọn nhẹ, dễ nhìn dành cho **Trường Đại học Sư ph�
 ## 3. Hướng dẫn sử dụng theo từng nhóm
 
 ### 3.1. Giảng viên, Cán bộ, Tiến sĩ, Thạc sĩ (Xem công khai)
-1. Mở thẳng https://ued-kehoachcongtac.vercel.app/ (**không cần đăng nhập**).
+1. Mở thẳng https://ttkh-ued-vn.vercel.app/ (**không cần đăng nhập**).
 2. Chọn phạm vi trên thanh công cụ: **`Toàn trường`** hoặc **`Phòng / Ban / Khoa`** (chọn đơn vị cụ thể ở ô thả xuống ngay bên cạnh).
 3. Chuyển linh hoạt giữa 4 tab: **`Tuần`** · **`Tháng`** · **`Quý`** · **`Ngày lễ`** (hiển thị đủ 8 dịp nghỉ lễ 2027, nổi bật 2 ngày nghỉ mới **27/07** và **24/11**).
 4. Mặc định hệ thống bật **`Chỉ tuần có lịch`** để gọn mắt, dễ đọc; bỏ tích nếu muốn xem đủ toàn bộ 53 tuần.
@@ -38,14 +38,14 @@ Hệ thống gọn nhẹ, dễ nhìn dành cho **Trường Đại học Sư ph�
 6. Bấm **`Xuất Excel`** để tải file CSV (UTF-8 BOM) đúng 7 cột chuẩn như file gốc.
 
 ### 3.2. Quản trị viên (Admin)
-1. Truy cập https://ued-kehoachcongtac.vercel.app/login → đăng nhập bằng tài khoản `admin`.
+1. Truy cập https://ttkh-ued-vn.vercel.app/login → đăng nhập bằng tài khoản `admin`.
 2. Hệ thống tự chuyển sang **`/admin`** với 3 tab:
    - **1. Quản lý Lịch trình:** thêm mới, chỉnh sửa, xóa mọi đầu việc; xem trước cảnh báo trùng ngày lễ/chồng chéo ngay khi chọn ngày.
    - **2. Tạo & Phân cấp Tài khoản:** tạo **1 hoặc nhiều tài khoản cộng tác**; chọn quyền ghi **Toàn trường** hoặc tích chọn cụ thể từng **Phòng / Ban / Khoa**; bật/tắt quyền ghi mục *Trọng tâm cấp Trường*; tạm khóa/mở khóa hoặc xóa tài khoản.
    - **3. Đơn vị & Ngày lễ 2027:** thêm Phòng/Ban/Trung tâm/Khoa mới và tra cứu 8 dịp nghỉ lễ nền.
 
 ### 3.3. Tài khoản Cộng tác (Editor do Admin tạo)
-1. Truy cập https://ued-kehoachcongtac.vercel.app/login → đăng nhập bằng tài khoản được Admin cấp (ví dụ `editor`).
+1. Truy cập https://ttkh-ued-vn.vercel.app/login → đăng nhập bằng tài khoản được Admin cấp (ví dụ `editor`).
 2. Hệ thống tự chuyển sang **`/editor`**.
 3. Điền biểu mẫu **Ghi thêm nội dung lịch trình mới** — hệ thống tự xếp **Tuần / Tháng / Quý** theo ngày bắt đầu và cảnh báo nếu trùng ngày lễ hoặc chồng chéo đơn vị.
 4. Theo dõi danh sách lịch trình thuộc phạm vi được phân cấp ngay bên phải. (Nếu cố tình sửa/xóa hoặc truy cập `/admin`, hệ thống sẽ chặn quyền.)
