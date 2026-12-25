@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang Cộng tác viên • UED 2027</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/editor">
+          <div class="brand-badge" style="background:#10b981;color:#ffffff;" aria-hidden="true">CT</div>
+          <div>
+            <h1>Trang Cộng tác Nhập Lịch 2027</h1>
+            <p class="subtitle">Ghi thêm nội dung lịch trình theo Tuần / Tháng / Quý / Năm</p>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <span id="userBadge" class="auth-badge is-editor">Cộng tác</span>
+          <a class="btn btn-topbar" href="/">
+            ← Xem lịch công khai
+          </a>
+          <button id="themeToggle" class="btn btn-topbar" type="button" aria-label="Đổi giao diện Sáng hoặc Tối">
+            🌙 Tối
+          </button>
+          <button id="exportCsvBtn" class="btn btn-topbar" type="button">
+            Xuất Excel
+          </button>
+          <button id="logoutBtn" class="btn btn-topbar" type="button">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="editorMain" class="container hidden">
+      <div id="scopeInfoBanner" class="scope-info-banner"></div>
+
+      <section class="two-col-manage">
+        <article class="panel panel-pad">
+          <h2 style="margin:0 0 12px;font-size:17px;">Ghi thêm nội dung lịch trình mới</h2>
+
+          <form id="itemForm" class="form-grid">
+            <div class="field field-full">
+              <label for="fTitle">Tên công việc / sự kiện *</label>
+              <input id="fTitle" required minlength="3" maxlength="200" placeholder="VD: Họp rà soát chương trình đào tạo Quý II..." />
+            </div>
+
+            <div class="field">
+              <label for="fStartDate">Ngày bắt đầu *</label>
+              <input id="fStartDate" type="date" required value="2027-03-10" />
+            </div>
+
+            <div class="field">
+              <label for="fEndDate">Ngày kết thúc *</label>
+              <input id="fEndDate" type="date" required value="2027-03-12" />
+            </div>
+
+            <div id="computedPeriod" class="computed-period field-full"></div>
+
+            <div class="field">
+              <label for="fScope">Phạm vi</label>
+              <select id="fScope">
+                <option value="UNIT">Lịch riêng Phòng / Ban / Khoa</option>
+                <option value="SCHOOL">Trọng tâm cấp Trường</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fPriority">Mức ưu tiên</label>
+              <select id="fPriority">
+                <option value="MEDIUM">Trung bình</option>
+                <option value="HIGH">Cao (nhắc nếu &lt; 7 ngày)</option>
+                <option value="LOW">Thấp</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fLeadUnit">Đơn vị chủ trì *</label>
+              <select id="fLeadUnit" required></select>
+            </div>
+
+            <div class="field">
+              <label for="fStatus">Trạng thái</label>
+              <select id="fStatus">
+                <option value="PLANNED">Đã lên kế hoạch</option>
+                <option value="IN_PROGRESS">Đang triển khai</option>
+                <option value="COMPLETED">Hoàn thành</option>
+                <option value="DELAYED">Chậm tiến độ</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label>Đơn vị phối hợp</label>
+              <div id="fCoordUnits" class="coord-checkboxes"></div>
+            </div>
+
+            <div class="field field-full">
+              <label for="fDescription">Mô tả chi tiết</label>
+              <textarea id="fDescription" rows="2" placeholder="Nội dung triển khai, yêu cầu chuẩn bị..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="fNotes">Ghi chú</label>
+              <textarea id="fNotes" rows="2" placeholder="Địa điểm, lưu ý..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="fResult">Kết quả đạt được</label>
+              <textarea id="fResult" rows="2" placeholder="Cập nhật nếu đã có kết quả..."></textarea>
+            </div>
+
+            <div id="previewConflicts" class="preview-conflicts field-full hidden" aria-live="polite"></div>
+            <div id="itemFormError" class="form-error field-full hidden" role="alert"></div>
+
+            <div class="field-full" style="display:flex;justify-content:flex-end;padding-top:6px;">
+              <button class="btn btn-accent" type="submit">
+                + Ghi thêm vào lịch trình
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel panel-pad">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+            <h2 id="listHeading" style="margin:0;font-size:17px;">Lịch trình trong phạm vi của bạn</h2>
+            <input id="editorSearchInput" type="search" placeholder="Tìm nhanh công việc..." style="padding:7px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-subtle);color:var(--text);font-size:13.5px;" />
+          </div>
+          <div id="editorItemsList" class="work-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/editor.js"></script>
+  </body>
+</html>

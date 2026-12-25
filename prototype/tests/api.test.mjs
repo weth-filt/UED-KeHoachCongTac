@@ -81,11 +81,11 @@ test('HTTP API: 2 trang độc lập, công khai xem, Admin tạo & phân cấp 
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {
-    // 1. Hai trang web và API đọc đều truy cập công khai (không cần đăng nhập)
-    const homeRes = await fetch(`${baseUrl}/`);
-    assert.equal(homeRes.status, 200);
-    const manageRes = await fetch(`${baseUrl}/manage`);
-    assert.equal(manageRes.status, 200);
+    // 1. Các trang web tách biệt và API đọc đều truy cập công khai (không cần đăng nhập)
+    for (const route of ['/', '/login', '/admin', '/editor', '/manage']) {
+      const r = await fetch(`${baseUrl}${route}`);
+      assert.equal(r.status, 200, `Route ${route} phải trả về 200`);
+    }
 
     const planRes = await fetch(`${baseUrl}/api/plan`);
     assert.equal(planRes.status, 200);

@@ -699,10 +699,16 @@ export function createAppServer({
         return sendJson(res, 201, { unit, units: data.units });
       }
 
-      // Static routes (2 trang độc lập: / và /manage)
+      // Static routes (4 trang tách biệt: /, /login, /admin, /editor; /manage tương thích ngược -> /login)
       let safePath = pathname;
       if (pathname === '/') safePath = '/index.html';
-      else if (pathname === '/manage' || pathname === '/manage/') safePath = '/manage.html';
+      else if (pathname === '/login' || pathname === '/login/' || pathname === '/manage' || pathname === '/manage/') {
+        safePath = '/login.html';
+      } else if (pathname === '/admin' || pathname === '/admin/') {
+        safePath = '/admin.html';
+      } else if (pathname === '/editor' || pathname === '/editor/') {
+        safePath = '/editor.html';
+      }
 
       const resolved = path.normalize(path.join(PUBLIC_DIR, safePath));
       if (!resolved.startsWith(PUBLIC_DIR)) {
@@ -730,8 +736,10 @@ if (isDirectRun) {
   const port = Number(process.env.PORT || 3027);
   const server = createAppServer();
   server.listen(port, '127.0.0.1', () => {
-    console.log(`Trang Công khai (xem ngay): http://127.0.0.1:${port}/`);
-    console.log(`Cổng Quản lý (Admin/CTV):   http://127.0.0.1:${port}/manage`);
+    console.log(`Trang Công khai (GV/CB/TS/ThS): http://127.0.0.1:${port}/`);
+    console.log(`Trang Đăng nhập:                http://127.0.0.1:${port}/login`);
+    console.log(`Trang Admin:                    http://127.0.0.1:${port}/admin`);
+    console.log(`Trang Cộng tác:                 http://127.0.0.1:${port}/editor`);
     console.log('Tài khoản demo: admin / admin123 | editor / editor123');
   });
 }

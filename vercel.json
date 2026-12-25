@@ -1,13 +1,13 @@
 {
   "outputDirectory": "prototype/public",
   "rewrites": [
-    {
-      "source": "/manage",
-      "destination": "/manage.html"
-    },
-    {
-      "source": "/manage/",
-      "destination": "/manage.html"
-    }
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/login/", "destination": "/login.html" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/", "destination": "/admin.html" },
+    { "source": "/editor", "destination": "/editor.html" },
+    { "source": "/editor/", "destination": "/editor.html" },
+    { "source": "/manage", "destination": "/login.html" },
+    { "source": "/manage/", "destination": "/login.html" }
   ]
 }

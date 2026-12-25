@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập • Lịch Kế hoạch Công tác UED 2027</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <div class="brand-badge brand-badge-manage" aria-hidden="true">UED</div>
+          <div>
+            <h1>Đăng nhập Hệ thống Kế hoạch 2027</h1>
+            <p class="subtitle">Tự động điều hướng về Trang Admin hoặc Trang Cộng tác theo tài khoản</p>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <a class="btn btn-topbar" href="/">
+            ← Xem lịch công khai
+          </a>
+          <button id="themeToggle" class="btn btn-topbar" type="button" aria-label="Đổi giao diện Sáng hoặc Tối">
+            🌙 Tối
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="login-shell" aria-label="Biểu mẫu đăng nhập">
+        <h2>Đăng nhập làm việc</h2>
+        <p class="login-desc">
+          Giảng viên, Cán bộ, Tiến sĩ, Thạc sĩ chỉ cần xem lịch trình vui lòng vào thẳng
+          <a href="/"><strong>Trang xem công khai</strong></a> (không cần đăng nhập).
+        </p>
+
+        <form id="loginForm" class="login-form">
+          <div class="field">
+            <label for="lUsername">Tên đăng nhập</label>
+            <input id="lUsername" required autocomplete="username" placeholder="admin hoặc tài khoản cộng tác được cấp" />
+          </div>
+          <div class="field">
+            <label for="lPassword">Mật khẩu</label>
+            <input id="lPassword" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu" />
+          </div>
+
+          <div class="demo-creds">
+            <div class="demo-creds-title">Điền nhanh tài khoản demo để test luồng điều hướng:</div>
+            <div class="demo-creds-btns">
+              <button id="fillAdminBtn" class="btn btn-ghost btn-sm" type="button">
+                Admin → <code>/admin</code>
+              </button>
+              <button id="fillEditorBtn" class="btn btn-ghost btn-sm" type="button">
+                Cộng tác P.ĐT → <code>/editor</code>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="form-error hidden" role="alert"></div>
+
+          <button id="loginSubmitBtn" class="btn btn-primary-solid" type="submit" style="padding:11px 16px;">
+            Đăng nhập &amp; Chuyển đến trang làm việc
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/login.js"></script>
+  </body>
+</html>

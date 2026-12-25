@@ -4,12 +4,14 @@ Hệ thống gọn nhẹ, dễ nhìn dành cho **Trường Đại học Sư ph�
 
 ---
 
-## 1. Mô hình 2 trang độc lập
+## 1. Mô hình 4 trang tách biệt rõ ràng
 
 | Trang | Đường dẫn | Ai dùng? | Chức năng chính |
 |---|---|---|---|
-| **Trang Xem Công Khai** | `/` | Tất cả mọi người (**không cần đăng nhập**) | Chuyển nhanh giữa **Lịch chung Toàn trường** và **Lịch riêng từng Phòng / Ban / Khoa** (có tìm kiếm đơn vị). Xem theo **Tuần (53 tuần) · Tháng (12 tháng) · Quý (Q1–Q4) · Năm & Ngày lễ 2027**. Xem cảnh báo trùng lễ/chồng chéo dạng thu gọn, bấm vào việc xem chi tiết (chỉ đọc), xuất Excel (CSV). |
-| **Cổng Quản lý & Nhập Lịch** | `/manage` | **Admin** & **Tài khoản Cộng tác** do Admin tạo | **Admin:** tạo/khóa/xóa 1 hoặc nhiều tài khoản cộng tác, phân cấp phạm vi Phòng/Ban/Khoa & quyền ghi cấp Trường, thêm đơn vị mới, thêm/sửa/xóa toàn bộ lịch trình.<br>**Tài khoản Cộng tác (`EDITOR`):** chỉ được **ghi thêm nội dung lịch trình** (tự xếp Tuần / Tháng / Quý / Năm) đúng phạm vi Admin cấp, không sửa/xóa lịch đã lưu. |
+| **Trang Xem Công Khai** | `/` | Giảng viên, Cán bộ, Tiến sĩ, Thạc sĩ (**không cần đăng nhập**) | Chuyển nhanh giữa **Lịch chung Toàn trường** và **Lịch riêng từng Phòng / Ban / Khoa** (có tìm kiếm đơn vị). Xem theo **Tuần (53 tuần) · Tháng (12 tháng) · Quý (Q1–Q4) · Năm & Ngày lễ 2027**. Xem cảnh báo trùng lễ/chồng chéo, xem chi tiết chỉ đọc, xuất Excel (CSV). |
+| **Trang Đăng nhập** | `/login` | Admin & Tài khoản Cộng tác | Đăng nhập xong **tự động điều hướng**: tài khoản `ADMIN` → `/admin`, tài khoản `EDITOR` → `/editor`. (`/manage` tự trỏ về `/login`.) |
+| **Trang Quản trị Admin** | `/admin` | Chỉ `ADMIN` | Tạo/khóa/xóa 1 hoặc nhiều tài khoản cộng tác, phân cấp phạm vi Phòng/Ban/Khoa & quyền ghi cấp Trường, thêm đơn vị mới, thêm/sửa/xóa toàn bộ lịch trình. |
+| **Trang Cộng tác viên** | `/editor` | `EDITOR` (do Admin tạo) | Chỉ được **ghi thêm nội dung lịch trình** (tự xếp Tuần / Tháng / Quý / Năm) đúng phạm vi Admin phân cấp; không sửa/xóa lịch đã lưu, không vào được khu vực Admin. |
 
 ---
 
@@ -70,9 +72,9 @@ node --test prototype/tests/api.test.mjs
 
 ## 4. Deploy lên Vercel (kèm GitHub)
 
-Dự án đã cấu hình sẵn [vercel.json](vercel.json) (`outputDirectory: "prototype/public"` + rewrite `/manage` → `/manage.html`) và tầng [api-client.js](prototype/public/api-client.js) tự nhận diện môi trường:
+Dự án đã cấu hình sẵn [vercel.json](vercel.json) (`outputDirectory: "prototype/public"` + rewrite `/login`, `/admin`, `/editor`, `/manage`) và tầng [api-client.js](prototype/public/api-client.js) tự nhận diện môi trường:
 - Khi chạy **Local** (`node prototype/server.mjs`): gọi REST API backend thật (`workplan-2027.json` + `accounts.json` hash `scrypt`).
-- Khi chạy **Vercel** (static deploy): tự nạp dữ liệu mẫu từ `/seed-2027.json` vào `localStorage`, đầy đủ tạo & phân cấp tài khoản, cảnh báo chồng chéo, xuất CSV UTF-8 BOM và **đồng bộ tức thời giữa các tab** `/` và `/manage`.
+- Khi chạy **Vercel** (static deploy): tự nạp dữ liệu mẫu từ `/seed-2027.json` vào `localStorage`, đầy đủ tạo & phân cấp tài khoản, cảnh báo chồng chéo, xuất CSV UTF-8 BOM và **đồng bộ tức thời giữa các tab** `/`, `/admin` và `/editor`.
 
 Link kết nối 1 bước sau khi push GitHub:
 - Import vào Vercel → chọn repo `weth-filt/UED-KeHoachCongTac` → bấm **Deploy** (không cần chỉnh build command hay env).
