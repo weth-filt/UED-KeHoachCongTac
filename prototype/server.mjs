@@ -701,7 +701,7 @@ export function createAppServer({
 
       // Static routes (4 trang tách biệt: /, /login, /admin, /editor; /manage tương thích ngược -> /login)
       let safePath = pathname;
-      if (pathname === '/') safePath = '/index.html';
+      if (pathname === '/' || pathname === '/cong-khai' || pathname === '/cong-khai/') safePath = '/index.html';
       else if (pathname === '/login' || pathname === '/login/' || pathname === '/manage' || pathname === '/manage/') {
         safePath = '/login.html';
       } else if (pathname === '/admin' || pathname === '/admin/') {

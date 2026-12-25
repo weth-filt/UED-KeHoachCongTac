@@ -142,7 +142,7 @@ function renderScopeBanner() {
       <strong>Phạm vi được phân cấp:</strong> ${escapeHtml(allowedText)} · ${escapeHtml(schoolText)}<br/>
       <span style="font-size:12.5px;">Giới hạn quyền: chỉ ghi thêm nội dung lịch trình theo Tuần / Tháng / Quý / Năm (không sửa/xóa lịch đã lưu).</span>
     </div>
-    ${state.user.role === 'ADMIN' ? '<a class="btn btn-ghost btn-sm" href="/admin">Về Trang Admin</a>' : '<a class="btn btn-ghost btn-sm" href="/">Xem Trang công khai</a>'}`;
+    ${state.user.role === 'ADMIN' ? '<a class="btn btn-ghost btn-sm" href="/admin">Về Trang Admin</a>' : '<a class="btn btn-ghost btn-sm" href="/cong-khai">Xem Trang công khai</a>'}`;
 }
 
 function updateComputedPeriod() {
