@@ -1,6 +1,6 @@
 {
   "outputDirectory": "prototype/public",
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [
@@ -9,8 +9,11 @@
           "value": "ttkh-ued-vn-quanly-dangnhap.vercel.app"
         }
       ],
-      "destination": "/login.html"
-    },
+      "destination": "/login",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
     { "source": "/cong-khai", "destination": "/index.html" },
     { "source": "/cong-khai/", "destination": "/index.html" },
     { "source": "/login", "destination": "/login.html" },
