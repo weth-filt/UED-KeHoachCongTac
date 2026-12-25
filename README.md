@@ -1,67 +1,69 @@
-# UED-KeHoachCongTac — Hệ thống Lập & Theo dõi Kế hoạch Công tác Online
+# UED-KeHoachCongTac — Hệ thống Lập & Theo dõi Lịch Công tác Online 2027
 
-Hệ thống gọn nhẹ, dễ nhìn dành cho **Trường Đại học Sư phạm – Đại học Đà Nẵng (UED)**, thiết kế theo đúng yêu cầu của **cô Thi Thanh Bình Lê** (file `reference/Ke_hoach_theo_tuan_2027.xlsx`) và thống nhất mô hình **2 trang độc lập + phân cấp tài khoản** của nhóm.
-
----
-
-## 1. Mô hình 4 trang tách biệt rõ ràng
-
-| Trang | Đường dẫn | Ai dùng? | Chức năng chính |
-|---|---|---|---|
-| **Trang Xem Công Khai** | `/` | Giảng viên, Cán bộ, Tiến sĩ, Thạc sĩ (**không cần đăng nhập**) | Chuyển nhanh giữa **Lịch chung Toàn trường** và **Lịch riêng từng Phòng / Ban / Khoa** (có tìm kiếm đơn vị). Xem theo **Tuần (53 tuần) · Tháng (12 tháng) · Quý (Q1–Q4) · Năm & Ngày lễ 2027**. Xem cảnh báo trùng lễ/chồng chéo, xem chi tiết chỉ đọc, xuất Excel (CSV). |
-| **Trang Đăng nhập** | `/login` | Admin & Tài khoản Cộng tác | Đăng nhập xong **tự động điều hướng**: tài khoản `ADMIN` → `/admin`, tài khoản `EDITOR` → `/editor`. (`/manage` tự trỏ về `/login`.) |
-| **Trang Quản trị Admin** | `/admin` | Chỉ `ADMIN` | Tạo/khóa/xóa 1 hoặc nhiều tài khoản cộng tác, phân cấp phạm vi Phòng/Ban/Khoa & quyền ghi cấp Trường, thêm đơn vị mới, thêm/sửa/xóa toàn bộ lịch trình. |
-| **Trang Cộng tác viên** | `/editor` | `EDITOR` (do Admin tạo) | Chỉ được **ghi thêm nội dung lịch trình** (tự xếp Tuần / Tháng / Quý / Năm) đúng phạm vi Admin phân cấp; không sửa/xóa lịch đã lưu, không vào được khu vực Admin. |
+Hệ thống gọn nhẹ, dễ nhìn dành cho **Trường Đại học Sư phạm – Đại học Đà Nẵng (UED)** nhằm theo dõi kế hoạch công tác năm 2027 theo **Tuần (53 tuần) / Tháng / Quý / Ngày lễ**, dựa trên file gốc `reference/Ke_hoach_theo_tuan_2027.xlsx`.
 
 ---
 
-## 2. Cấu trúc thư mục dự án
+## 1. Đường dẫn trực tuyến & Kho mã nguồn
 
-```text
-D:\UED\UED-KeHoachCongTac\
-├── README.md                              # Tổng quan & hướng dẫn chạy nhanh
-├── reference\
-│   └── Ke_hoach_theo_tuan_2027.xlsx       # File Excel kế hoạch gốc cô gửi (53 tuần + 8 dịp lễ)
-├── docs\
-│   ├── 01-phan-tich-yeu-cau.md            # Yêu cầu cô Bình, thống nhất của nhóm & phân tích Excel
-│   ├── 02-thiet-ke-he-thong.md            # Kiến trúc 2 trang, phân quyền, ERD, Conflict Engine, API
-│   └── 03-ke-hoach-trien-khai.md          # Lộ trình triển khai, phân công nhóm & mẫu tin nhắn Zalo
-└── prototype\                             # Bản hoàn chỉnh chạy bằng Node.js thuần (không cần npm install)
-    ├── server.mjs                         # HTTP Server, Auth scrypt, RBAC phân cấp, API & xuất CSV
-    ├── conflictEngine.mjs                 # Engine cảnh báo trùng ngày lễ / chồng chéo / cập rập
-    ├── data\
-    │   ├── workplan-2027.json             # 53 tuần, 8 dịp lễ 2027, 10 đơn vị & 8 đầu việc mẫu
-    │   └── accounts.json                  # Tự khởi tạo khi chạy (lưu hash scrypt, không lưu plaintext)
-    ├── public\
-    │   ├── styles.css                     # Design tokens UED Navy + Light/Dark mode thoáng, dễ nhìn
-    │   ├── index.html                     # Trang 1: Xem lịch công khai (không cần đăng nhập)
-    │   ├── public-view.js                 # Logic Toàn trường / Phòng-Ban-Khoa + Tuần/Tháng/Quý/Năm
-    │   ├── manage.html                    # Trang 2: Cổng Quản lý (Admin & Tài khoản Cộng tác)
-    │   └── manage.js                      # Logic đăng nhập, tạo & phân cấp tài khoản, ghi/sửa lịch
-    └── tests\
-        └── api.test.mjs                   # Unit test + Integration test toàn luồng phân cấp
-```
+- **Trang xem công khai (tổng quan):** https://ued-kehoachcongtac.vercel.app/
+- **Trang đăng nhập:** https://ued-kehoachcongtac.vercel.app/login
+- **Trang Quản trị (Admin):** https://ued-kehoachcongtac.vercel.app/admin
+- **Trang Cộng tác viên (Editor):** https://ued-kehoachcongtac.vercel.app/editor
+- **GitHub Repository:** https://github.com/weth-filt/UED-KeHoachCongTac
+
+> **Lưu ý:** Trang `/login` không hiển thị sẵn tài khoản mẫu như giao diện web thực tế. Đường dẫn cũ `/manage` tự động trỏ về `/login`.
 
 ---
 
-## 3. Chạy ngay trên Windows (không cần `npm install`)
+## 2. Tài khoản kiểm thử mặc định
 
-Yêu cầu: **Node.js >= 22** (máy đã có `v22.19.0`).
+| Vai trò | Tên đăng nhập | Mật khẩu | Trang sau khi đăng nhập | Quyền hạn |
+|---|---|---|---|---|
+| **Admin** | `admin` | `admin123` | `/admin` | Toàn quyền: thêm/sửa/xóa toàn bộ lịch trình, tạo/tạm khóa/xóa tài khoản cộng tác, phân cấp Phòng/Ban/Khoa, thêm đơn vị mới. |
+| **Cộng tác viên (mẫu)** | `editor` | `editor123` | `/editor` | Chỉ được **ghi thêm nội dung lịch trình** thuộc **Phòng Đào tạo (`P.ĐT`)** (có thể ghi mục Cấp Trường); không được sửa/xóa lịch đã lưu hay vào trang Admin. |
+
+> *Khuyến nghị bảo mật:* Đây là tài khoản mẫu phục vụ trình diễn/kiểm thử. Khi vận hành chính thức trên CSDL thật, cần đổi mật khẩu mạnh và chuyển sang xác thực server/JWT.
+
+---
+
+## 3. Hướng dẫn sử dụng theo từng nhóm
+
+### 3.1. Giảng viên, Cán bộ, Tiến sĩ, Thạc sĩ (Xem công khai)
+1. Mở thẳng https://ued-kehoachcongtac.vercel.app/ (**không cần đăng nhập**).
+2. Chọn phạm vi trên thanh công cụ: **`Toàn trường`** hoặc **`Phòng / Ban / Khoa`** (chọn đơn vị cụ thể ở ô thả xuống ngay bên cạnh).
+3. Chuyển linh hoạt giữa 4 tab: **`Tuần`** · **`Tháng`** · **`Quý`** · **`Ngày lễ`** (hiển thị đủ 8 dịp nghỉ lễ 2027, nổi bật 2 ngày nghỉ mới **27/07** và **24/11**).
+4. Mặc định hệ thống bật **`Chỉ tuần có lịch`** để gọn mắt, dễ đọc; bỏ tích nếu muốn xem đủ toàn bộ 53 tuần.
+5. Bấm vào bất kỳ công việc nào để mở hộp thoại **xem chi tiết đầy đủ** (mô tả, đơn vị chủ trì/phối hợp, ghi chú, kết quả, cảnh báo trùng lễ nếu có).
+6. Bấm **`Xuất Excel`** để tải file CSV (UTF-8 BOM) đúng 7 cột chuẩn như file gốc.
+
+### 3.2. Quản trị viên (Admin)
+1. Truy cập https://ued-kehoachcongtac.vercel.app/login → đăng nhập bằng tài khoản `admin`.
+2. Hệ thống tự chuyển sang **`/admin`** với 3 tab:
+   - **1. Quản lý Lịch trình:** thêm mới, chỉnh sửa, xóa mọi đầu việc; xem trước cảnh báo trùng ngày lễ/chồng chéo ngay khi chọn ngày.
+   - **2. Tạo & Phân cấp Tài khoản:** tạo **1 hoặc nhiều tài khoản cộng tác**; chọn quyền ghi **Toàn trường** hoặc tích chọn cụ thể từng **Phòng / Ban / Khoa**; bật/tắt quyền ghi mục *Trọng tâm cấp Trường*; tạm khóa/mở khóa hoặc xóa tài khoản.
+   - **3. Đơn vị & Ngày lễ 2027:** thêm Phòng/Ban/Trung tâm/Khoa mới và tra cứu 8 dịp nghỉ lễ nền.
+
+### 3.3. Tài khoản Cộng tác (Editor do Admin tạo)
+1. Truy cập https://ued-kehoachcongtac.vercel.app/login → đăng nhập bằng tài khoản được Admin cấp (ví dụ `editor`).
+2. Hệ thống tự chuyển sang **`/editor`**.
+3. Điền biểu mẫu **Ghi thêm nội dung lịch trình mới** — hệ thống tự xếp **Tuần / Tháng / Quý** theo ngày bắt đầu và cảnh báo nếu trùng ngày lễ hoặc chồng chéo đơn vị.
+4. Theo dõi danh sách lịch trình thuộc phạm vi được phân cấp ngay bên phải. (Nếu cố tình sửa/xóa hoặc truy cập `/admin`, hệ thống sẽ chặn quyền.)
+
+---
+
+## 4. Chạy trên máy Local (Windows) & Kiểm thử
+
+Yêu cầu: **Node.js >= 20** (không cần `npm install`).
 
 ```powershell
 cd "D:\UED\UED-KeHoachCongTac"
 node prototype/server.mjs
 ```
 
-Mở trình duyệt:
-- **Trang Xem Công Khai (vào xem ngay):** http://127.0.0.1:3027/
-- **Cổng Quản lý & Nhập Lịch:** http://127.0.0.1:3027/manage
-
-**Tài khoản demo khởi tạo sẵn** (trong modal đăng nhập có nút điền nhanh):
-- **Admin:** `admin` / `admin123` *(tạo & phân cấp tài khoản cộng tác, quản lý đơn vị, thêm/sửa/xóa toàn bộ lịch)*.
-- **Cộng tác viên mẫu (Phòng Đào tạo):** `editor` / `editor123` *(chỉ ghi thêm lịch trình thuộc Phòng Đào tạo, không sửa/xóa)*.
-
-### Chạy kiểm thử tự động
+- Trang xem công khai: `http://127.0.0.1:3027/`
+- Trang đăng nhập: `http://127.0.0.1:3027/login`
+- Chạy kiểm thử tự động:
 
 ```powershell
 cd "D:\UED\UED-KeHoachCongTac"
@@ -70,17 +72,42 @@ node --test prototype/tests/api.test.mjs
 
 ---
 
-## 4. Deploy lên Vercel (kèm GitHub)
+## 5. Cơ chế đồng bộ trên Vercel
 
-Dự án đã cấu hình sẵn [vercel.json](vercel.json) (`outputDirectory: "prototype/public"` + rewrite `/login`, `/admin`, `/editor`, `/manage`) và tầng [api-client.js](prototype/public/api-client.js) tự nhận diện môi trường:
-- Khi chạy **Local** (`node prototype/server.mjs`): gọi REST API backend thật (`workplan-2027.json` + `accounts.json` hash `scrypt`).
-- Khi chạy **Vercel** (static deploy): tự nạp dữ liệu mẫu từ `/seed-2027.json` vào `localStorage`, đầy đủ tạo & phân cấp tài khoản, cảnh báo chồng chéo, xuất CSV UTF-8 BOM và **đồng bộ tức thời giữa các tab** `/`, `/admin` và `/editor`.
+Dự án cấu hình sẵn [vercel.json](vercel.json) (`outputDirectory: "prototype/public"` + rewrite `/login`, `/admin`, `/editor`, `/manage`) và tầng [api-client.js](prototype/public/api-client.js):
+- **Chạy Local:** gọi REST API backend thật (`workplan-2027.json` + `accounts.json` mã hóa mật khẩu bằng `scrypt`).
+- **Chạy Vercel (static):** tự nạp dữ liệu nền từ `prototype/public/seed-2027.json` vào `localStorage` của trình duyệt và **đồng bộ tức thời giữa các tab** `/`, `/admin`, `/editor` trên cùng trình duyệt.
 
-Link kết nối 1 bước sau khi push GitHub:
-- Import vào Vercel → chọn repo `weth-filt/UED-KeHoachCongTac` → bấm **Deploy** (không cần chỉnh build command hay env).
+*(Lưu ý: Vì bản Vercel hiện tại chạy dạng static demo, dữ liệu chỉnh sửa lưu theo từng trình duyệt; khi triển khai chính thức toàn trường cần gắn cơ sở dữ liệu tập trung như PostgreSQL/Supabase.)*
 
-## 5. Tài liệu thiết kế & kế hoạch
+---
 
-- [01-phan-tich-yeu-cau.md](docs/01-phan-tich-yeu-cau.md)
-- [02-thiet-ke-he-thong.md](docs/02-thiet-ke-he-thong.md)
-- [03-ke-hoach-trien-khai.md](docs/03-ke-hoach-trien-khai.md)
+## 6. Cấu trúc thư mục & Tài liệu thiết kế
+
+```text
+D:\UED\UED-KeHoachCongTac\
+├── README.md                              # Hướng dẫn sử dụng & tài khoản mẫu
+├── vercel.json                            # Cấu hình deploy Vercel & rewrite 4 trang
+├── package.json                           # Scripts chạy server & test
+├── reference\
+│   └── Ke_hoach_theo_tuan_2027.xlsx       # File Excel kế hoạch gốc 2027
+├── docs\
+│   ├── 01-phan-tich-yeu-cau.md            # Yêu cầu nghiệp vụ & phân tích Excel 2027
+│   ├── 02-thiet-ke-he-thong.md            # Kiến trúc, RBAC, Conflict Engine & API
+│   └── 03-ke-hoach-trien-khai.md          # Lộ trình triển khai & mẫu tin nhắn Zalo
+└── prototype\
+    ├── server.mjs                         # HTTP Server, Auth scrypt, RBAC & xuất CSV
+    ├── conflictEngine.mjs                 # Kiểm tra 4 quy tắc trùng lễ / chồng chéo
+    ├── data\
+    │   └── workplan-2027.json             # 53 tuần, 8 lễ 2027, 10 đơn vị, 8 việc mẫu
+    ├── public\
+    │   ├── styles.css                     # Giao diện sáng/tối, gọn rõ dễ đọc
+    │   ├── api-client.js                  # Hybrid API (Local Backend / Vercel localStorage)
+    │   ├── seed-2027.json                 # Dữ liệu mẫu nạp lần đầu trên Vercel
+    │   ├── index.html & public-view.js    # Trang Xem Công Khai (/)
+    │   ├── login.html & login.js          # Trang Đăng nhập (/login)
+    │   ├── admin.html & admin.js          # Trang Quản trị Admin (/admin)
+    │   └── editor.html & editor.js        # Trang Cộng tác (/editor)
+    └── tests\
+        └── api.test.mjs                   # Kiểm thử đơn vị & phân quyền API
+```

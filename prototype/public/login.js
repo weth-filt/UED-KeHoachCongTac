@@ -6,8 +6,6 @@ const els = {
   loginForm: document.getElementById('loginForm'),
   lUsername: document.getElementById('lUsername'),
   lPassword: document.getElementById('lPassword'),
-  fillAdminBtn: document.getElementById('fillAdminBtn'),
-  fillEditorBtn: document.getElementById('fillEditorBtn'),
   loginError: document.getElementById('loginError'),
   loginSubmitBtn: document.getElementById('loginSubmitBtn'),
 };
@@ -48,16 +46,6 @@ async function init() {
   applyTheme(localStorage.getItem('ued-theme') || 'light');
   els.themeToggle.addEventListener('click', () => {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
-  els.fillAdminBtn.addEventListener('click', () => {
-    els.lUsername.value = 'admin';
-    els.lPassword.value = 'admin123';
-    els.loginError.classList.add('hidden');
-  });
-  els.fillEditorBtn.addEventListener('click', () => {
-    els.lUsername.value = 'editor';
-    els.lPassword.value = 'editor123';
-    els.loginError.classList.add('hidden');
   });
   els.loginForm.addEventListener('submit', handleSubmit);
 

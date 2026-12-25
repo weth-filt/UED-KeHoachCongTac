@@ -41,23 +41,11 @@
         <form id="loginForm" class="login-form">
           <div class="field">
             <label for="lUsername">Tên đăng nhập</label>
-            <input id="lUsername" required autocomplete="username" placeholder="admin hoặc tài khoản cộng tác được cấp" />
+            <input id="lUsername" required autocomplete="username" placeholder="Nhập tên đăng nhập" />
           </div>
           <div class="field">
             <label for="lPassword">Mật khẩu</label>
             <input id="lPassword" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu" />
-          </div>
-
-          <div class="demo-creds">
-            <div class="demo-creds-title">Điền nhanh tài khoản demo để test luồng điều hướng:</div>
-            <div class="demo-creds-btns">
-              <button id="fillAdminBtn" class="btn btn-ghost btn-sm" type="button">
-                Admin → <code>/admin</code>
-              </button>
-              <button id="fillEditorBtn" class="btn btn-ghost btn-sm" type="button">
-                Cộng tác P.ĐT → <code>/editor</code>
-              </button>
-            </div>
           </div>
 
           <div id="loginError" class="form-error hidden" role="alert"></div>
